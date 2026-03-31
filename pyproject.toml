@@ -1,0 +1,10 @@
+[project]
+name = "ksp-db-calc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+ksp-db-calc = "ksp_db_calc.__main__:main"
