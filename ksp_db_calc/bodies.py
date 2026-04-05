@@ -1,7 +1,8 @@
 """Kerbal Space Program celestial body data.
 
 All values sourced from KSP 1.12 wiki. SI units throughout:
-  - radius, atmosphere_height, soi: meters
+  - radius, atmosphere_height, soi, orbit_radius: meters
+  - eccentricity: dimensionless
   - mass: kg
   - gm: m³/s²
   - gravity, escape_velocity: m/s² or m/s
@@ -18,6 +19,8 @@ BODIES: dict[str, dict] = {
     "Kerbol": {
         "type": "star",
         "parent": None,
+        "orbit_radius": None,                # no parent
+        "eccentricity": None,                # no parent
         "eq_radius": 261_600_000,            # m
         "mass": 1.7565459e28,                 # kg
         "gm": 1.1723328e18,                  # m³/s²
@@ -35,6 +38,8 @@ BODIES: dict[str, dict] = {
     "Moho": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 5_263_138_304,       # m
+        "eccentricity": 0.2,
         "eq_radius": 250_000,
         "mass": 2.5263314e21,
         "gm": 1.6860938e11,
@@ -52,6 +57,8 @@ BODIES: dict[str, dict] = {
     "Eve": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 9_832_684_544,       # m
+        "eccentricity": 0.01,
         "eq_radius": 700_000,
         "mass": 1.2243980e23,
         "gm": 8.1717302e12,
@@ -67,6 +74,8 @@ BODIES: dict[str, dict] = {
     "Gilly": {
         "type": "moon",
         "parent": "Eve",
+        "orbit_radius": 31_500_000,          # m
+        "eccentricity": 0.55,
         "eq_radius": 13_000,
         "mass": 1.2420363e17,
         "gm": 8.2894498e6,
@@ -84,6 +93,8 @@ BODIES: dict[str, dict] = {
     "Kerbin": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 13_599_840_256,      # m
+        "eccentricity": 0.0,
         "eq_radius": 600_000,
         "mass": 5.2915158e22,
         "gm": 3.5316000e12,
@@ -96,16 +107,11 @@ BODIES: dict[str, dict] = {
         "atmosphere_pressure": 101_325,       # Pa  (1 atm)
         "asl_temperature": 288,
     },
-    So from what I understand the fuel calculations can be split into the following calculations:
-
-
-
-Initial delta v using the following:
-
-velocity found using vis-viva calculation with r = current spot in orbit, a= (  
     "Mun": {
         "type": "moon",
         "parent": "Kerbin",
+        "orbit_radius": 12_000_000,          # m
+        "eccentricity": 0.0,
         "eq_radius": 200_000,
         "mass": 9.7599066e20,
         "gm": 6.5138398e10,
@@ -121,6 +127,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Minmus": {
         "type": "moon",
         "parent": "Kerbin",
+        "orbit_radius": 47_000_000,          # m
+        "eccentricity": 0.0,
         "eq_radius": 60_000,
         "mass": 2.6457580e19,
         "gm": 1.7658000e9,
@@ -138,6 +146,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Duna": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 20_726_155_264,      # m
+        "eccentricity": 0.051,
         "eq_radius": 320_000,
         "mass": 4.5154270e21,
         "gm": 3.0136321e11,
@@ -153,6 +163,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Ike": {
         "type": "moon",
         "parent": "Duna",
+        "orbit_radius": 3_200_000,           # m
+        "eccentricity": 0.03,
         "eq_radius": 130_000,
         "mass": 2.7821615e20,
         "gm": 1.8568369e10,
@@ -170,6 +182,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Dres": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 40_839_348_203,      # m
+        "eccentricity": 0.145,
         "eq_radius": 138_000,
         "mass": 3.2190937e20,
         "gm": 2.1484489e10,
@@ -187,6 +201,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Jool": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 68_773_560_320,      # m
+        "eccentricity": 0.05,
         "eq_radius": 6_000_000,
         "mass": 4.2332127e24,
         "gm": 2.8252800e14,
@@ -202,6 +218,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Laythe": {
         "type": "moon",
         "parent": "Jool",
+        "orbit_radius": 27_184_000,          # m
+        "eccentricity": 0.0,
         "eq_radius": 500_000,
         "mass": 2.9397311e22,
         "gm": 1.9620000e12,
@@ -217,6 +235,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Vall": {
         "type": "moon",
         "parent": "Jool",
+        "orbit_radius": 43_152_000,          # m
+        "eccentricity": 0.0,
         "eq_radius": 300_000,
         "mass": 3.1087655e21,
         "gm": 2.0748150e11,
@@ -232,6 +252,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Tylo": {
         "type": "moon",
         "parent": "Jool",
+        "orbit_radius": 68_500_000,          # m
+        "eccentricity": 0.0,
         "eq_radius": 600_000,
         "mass": 4.2332127e22,
         "gm": 2.8252800e12,
@@ -247,6 +269,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Bop": {
         "type": "moon",
         "parent": "Jool",
+        "orbit_radius": 128_500_000,         # m
+        "eccentricity": 0.235,
         "eq_radius": 65_000,
         "mass": 3.7261090e19,
         "gm": 2.4868349e9,
@@ -262,6 +286,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Pol": {
         "type": "moon",
         "parent": "Jool",
+        "orbit_radius": 179_890_000,         # m
+        "eccentricity": 0.17085,
         "eq_radius": 44_000,
         "mass": 1.0813507e19,
         "gm": 7.2170208e8,
@@ -279,6 +305,8 @@ velocity found using vis-viva calculation with r = current spot in orbit, a= ( 
     "Eeloo": {
         "type": "planet",
         "parent": "Kerbol",
+        "orbit_radius": 90_118_820_000,      # m
+        "eccentricity": 0.26,
         "eq_radius": 210_000,
         "mass": 1.1149224e21,
         "gm": 7.4410815e10,

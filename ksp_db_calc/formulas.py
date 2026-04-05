@@ -5,20 +5,9 @@ import math
 from ksp_db_calc.bodies import BODIES
 
 
-def vis_viva(body: str, r: float, r_pe: float, r_ap: float) -> float:
-    """Calculate orbital velocity at radius r using the vis-viva equation.
-
-    Parameters
-    ----------
-    body:  Name of the body being orbited (must exist in BODIES).
-    r:     Orbital radius at the current point (m).
-    r_pe:  Periapsis radius (m).
-    r_ap:  Apoapsis radius (m).
-
-    Returns
-    -------
-    Orbital velocity at radius *r* (m/s).
-    """
-    gm = BODIES[body]["gm"]
-    a = (r_pe + r_ap) / 2
-    return math.sqrt(gm * (2 / r - 1 / a))
+def default_parking_altitude(body: dict) -> float:
+    """Returns a default parking orbit altitude for the given body."""
+    if body["has_atmosphere"]:
+        return body["atmosphere_height"] * 1.15  
+    else:
+        return body["eq_radius"] + 100_000  # 100 km above surface
